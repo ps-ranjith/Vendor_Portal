@@ -1,0 +1,41 @@
+<div [class.dark-theme]="isDarkTheme" class="finance-sheet-container">
+  <app-navbar (toggleTheme)="onToggleTheme()" (profileClick)="onProfileClick()"></app-navbar>
+
+  <div class="finance-sheet-content" style="margin-top: 200px;">
+    
+    
+    
+    <ng-container *ngIf="isBaseRoute(); else showChild">
+      <div class="finance-cards-grid">
+        <div class="finance-card" (click)="navigateTo('invoice')">
+          <div class="card-icon">
+            <i class="fas fa-file-invoice"></i>
+          </div>
+          <h3>Invoice</h3>
+          <p>View and manage invoices</p>
+        </div>
+        <div class="finance-card" (click)="navigateTo('payment-aging')">
+          <div class="card-icon">
+            <i class="fas fa-clock"></i>
+          </div>
+          <h3>Payment Aging</h3>
+          <p>Track payment aging reports</p>
+        </div>
+        <div class="finance-card" (click)="navigateTo('credit-debit-memo')">
+          <div class="card-icon">
+            <i class="fas fa-credit-card"></i>
+          </div>
+          <h3>Credit/Debit Memo</h3>
+          <p>Manage credit and debit memos</p>
+        </div>
+      </div>
+    </ng-container>
+    <ng-template #showChild>
+      <div class="content-area">
+        <router-outlet></router-outlet>
+      </div>
+    </ng-template>
+  </div>
+
+  <app-vendor-profile *ngIf="showUserProfile" class="user-profile-overlay" (close)="onProfileClose()"></app-vendor-profile>
+</div>

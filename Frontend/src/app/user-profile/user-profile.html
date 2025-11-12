@@ -1,0 +1,106 @@
+<div class="user-profile-container" [class]="'state-' + animationState">
+  <!-- Loading State -->
+  <div class="loading-container" *ngIf="loading">
+    <div class="loading-spinner">
+      <div class="spinner"></div>
+      <p>Loading your vendor profile...</p>
+    </div>
+  </div>
+
+  <!-- Error State -->
+  <div class="error-container" *ngIf="error && !loading">
+    <div class="error-content">
+      <div class="error-icon">⚠️</div>
+      <h2>Oops! Something went wrong</h2>
+      <p>{{ error }}</p>
+      <button class="retry-button" (click)="retry()">
+        <span class="retry-icon">🔄</span>
+        Try Again
+      </button>
+      <button class="back-button" (click)="goBack()">
+        <span class="back-icon">←</span>
+        Go Back
+      </button>
+    </div>
+  </div>
+
+  <!-- Profile Content -->
+  <div class="profile-content" *ngIf="vendorProfile && !loading">
+    <!-- Header Section -->
+    <div class="profile-header">
+      <button class="back-nav-button" (click)="goBack()">
+        <span class="back-icon">←</span>
+        Back to Dashboard
+      </button>
+      <h1 class="profile-title">Vendor Profile</h1>
+    </div>
+
+    <!-- Main Profile Card -->
+    <div class="profile-card card">
+      <!-- Avatar Section -->
+      <div class="avatar-section">
+        <div class="avatar-container">
+          <div class="avatar-circle">
+            <span class="avatar-initials">{{ getInitials() }}</span>
+          </div>
+        </div>
+        <div class="user-info">
+          <h2 class="user-name">{{ getFullName() }}</h2>
+          <p class="user-id">Vendor ID: {{ vendorProfile.LIFNR }}</p>
+          <p class="user-type">Account Type: {{ vendorProfile.KTOKK }}</p>
+        </div>
+      </div>
+
+      <!-- Profile Details Grid -->
+      <div class="profile-details">
+        <div class="details-grid">
+          <!-- Address Information -->
+          <div class="detail-section data-card">
+            <h3 class="section-title">
+              <span class="section-icon">📍</span>
+              Address
+            </h3>
+            <div class="detail-item">
+              <span class="detail-label">Street:</span>
+              <span class="detail-value">{{ vendorProfile.STRAS || 'Not provided' }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">City:</span>
+              <span class="detail-value">{{ vendorProfile.ORT01 || 'Not provided' }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Region:</span>
+              <span class="detail-value">{{ vendorProfile.REGIO || 'Not provided' }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Postal Code:</span>
+              <span class="detail-value">{{ vendorProfile.PSTLZ || 'Not provided' }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Country:</span>
+              <span class="detail-value">{{ vendorProfile.LAND1 || 'Not provided' }}</span>
+            </div>
+          </div>
+
+          <!-- Business Information -->
+          <div class="detail-section data-card">
+            <h3 class="section-title">
+              <span class="section-icon">🏢</span>
+              Business Details
+            </h3>
+            <div class="detail-item">
+              <span class="detail-label">Vendor Code:</span>
+              <span class="detail-value">{{ vendorProfile.LIFNR || 'Not provided' }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Account Group:</span>
+              <span class="detail-value">{{ vendorProfile.KTOKK || 'Not provided' }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    
+    </div>
+  </div>
+</div>

@@ -1,0 +1,36 @@
+<div class="vendor-dashboard-container" style="margin-top: 200px;">
+  <div class="dashboard-header">    
+    
+  </div>
+
+  <ng-container *ngIf="isBaseRoute(); else showChild">
+    <div class="components-row">
+      <div class="component-card" (click)="navigateTo('request-quotation')">
+        <div class="card-icon">
+          <i class="fas fa-file-alt"></i>
+        </div>
+        <h3>Request Quotation</h3>
+        <p>Create and manage quotation requests</p>
+      </div>
+      <div class="component-card" (click)="navigateTo('purchase-order')">
+        <div class="card-icon">
+          <i class="fas fa-shopping-cart"></i>
+        </div>
+        <h3>Purchase Order</h3>
+        <p>Track and manage purchase orders</p>
+      </div>
+      <div class="component-card" (click)="navigateTo('goods-receipt')">
+        <div class="card-icon">
+          <i class="fas fa-truck"></i>
+        </div>
+        <h3>Goods Receipt</h3>
+        <p>Manage goods receipt and delivery</p>
+      </div>
+    </div>
+  </ng-container>
+  <ng-template #showChild>
+    <div class="content-area">
+      <router-outlet></router-outlet>
+    </div>
+  </ng-template>
+</div>

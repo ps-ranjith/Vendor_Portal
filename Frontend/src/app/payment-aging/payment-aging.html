@@ -1,0 +1,112 @@
+<div class="payment-aging-header">
+  <h1 class="page-title">
+    <i class="title-icon fas fa-clock"></i>
+    Payment Aging
+  </h1>
+  
+  <button class="refresh-btn" (click)="refreshData()" [disabled]="isLoading">
+    <i *ngIf="!isLoading" class="refresh-icon fas fa-sync-alt"></i>
+    <i *ngIf="isLoading" class="loading-icon fas fa-spinner fa-spin"></i>
+    <span class="refresh-text">{{ isLoading ? 'Loading...' : 'Refresh' }}</span>
+  </button>
+</div>
+
+<!-- Summary Cards -->
+<div class="summary-cards">
+  <div class="summary-card animate-fade-in">
+    <i class="card-icon fas fa-file-alt"></i>
+    <div class="card-content">
+      <h3>Total Invoices</h3>
+      <p class="card-value">{{ getTotalInvoices() }}</p>
+    </div>
+  </div>
+  <div class="summary-card animate-fade-in" style="animation-delay: 0.1s;">
+    <i class="card-icon fas fa-dollar-sign"></i>
+    <div class="card-content">
+      <h3>Total Amount</h3>
+      <p class="card-value">{{ getTotalAmount() }}</p>
+    </div>
+  </div>
+  <div class="summary-card animate-fade-in" style="animation-delay: 0.2s;">
+    <i class="card-icon fas fa-chart-bar"></i>
+    <div class="card-content">
+      <h3>Average Amount</h3>
+      <p class="card-value">{{ getAverageAmount() }}</p>
+    </div>
+  </div>
+  <div class="summary-card overdue-card animate-fade-in" style="animation-delay: 0.3s;">
+    <i class="card-icon fas fa-exclamation-triangle"></i>
+    <div class="card-content">
+      <h3>Overdue Amount</h3>
+      <p class="card-value overdue">{{ getOverdueAmount() }}</p>
+      <small class="overdue-count">{{ getOverdueCount() }} invoices overdue</small>
+    </div>
+  </div>
+</div>
+
+<!-- Error State -->
+<div *ngIf="error && !isLoading" class="error-container">
+  <div class="error-card">
+    <i class="error-icon fas fa-exclamation-triangle"></i>
+    <h3 class="error-title">Error</h3>
+    <p class="error-message">{{ error }}</p>
+    <button (click)="refreshData()" class="retry-btn">
+      <i class="retry-icon fas fa-redo"></i>
+      Try Again
+    </button>
+  </div>
+</div>
+
+<!-- Data Table Section -->
+<div *ngIf="showData && !isLoading && !error" class="details-section">
+  <div class="details-header">
+    <h2 class="details-title">
+      <i class="details-icon fas fa-clipboard-list"></i>
+      Payment Aging Details
+    </h2>
+    <div class="details-actions">
+      <span class="record-count">{{ paymentAgingData.length }} records</span>
+    </div>
+  </div>
+  <div class="data-table-container">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Invoice #</th>
+          <th>Company Code</th>
+          <th>Fiscal Year</th>
+          <th>Invoice Date</th>
+          <th>Amount</th>
+          <th>Currency</th>
+          <th>Debit/Credit</th>
+          <th>Aging (days)</th>
+          <th>Aging Bucket</th>
+          <th>Vendor Name</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let payment of paymentAgingData">
+          <td>{{ payment.BELNR }}</td>
+          <td>{{ payment.BUKRS }}</td>
+          <td>{{ payment.GJAHR }}</td>
+          <td>{{ formatDate(payment.ZFBDT) }}</td>
+          <td>{{ formatCurrency(payment.DMBTR, payment.WAERS) }}</td>
+          <td>{{ payment.WAERS }}</td>
+          <td>{{ payment.SHKZG }}</td>
+          <td>{{ payment.AGING }}</td>
+          <td>{{ payment.AGING_BUCKET }}</td>
+          <td>{{ payment.BUTXT }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Empty State -->
+<div *ngIf="!isLoading && !error && paymentAgingData.length === 0" class="no-data-container">
+  <div class="no-data-card">
+    <i class="no-data-icon fas fa-inbox"></i>
+    <h3 class="no-data-title">No Payment Aging Data</h3>
+    <p class="no-data-message">No payment aging data available at the moment.</p>
+  </div>
+</div>

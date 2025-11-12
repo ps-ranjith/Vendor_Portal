@@ -1,0 +1,141 @@
+<div class="purchase-order-container">
+  <div class="purchase-order-header">
+    <h1 class="page-title">
+      <i class="title-icon fas fa-box"></i>
+      Purchase Orders
+    </h1>
+    <button class="refresh-btn" (click)="refreshData()" [disabled]="isLoading">
+      <i class="refresh-icon fas fa-sync-alt"></i>
+      <span class="refresh-text">{{ isLoading ? 'Loading...' : 'Refresh' }}</span>
+    </button>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-container">
+    <div class="loading-spinner"></div>
+    <p class="loading-text">Loading purchase orders...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error && !isLoading" class="error-container">
+    <div class="error-card">
+      <i class="error-icon fas fa-exclamation-triangle"></i>
+      <h3 class="error-title">Error</h3>
+      <p class="error-message">{{ error }}</p>
+      <button (click)="refreshData()" class="retry-btn">
+        <i class="retry-icon fas fa-redo"></i>
+        Try Again
+      </button>
+    </div>
+  </div>
+
+  <!-- Data Display -->
+  <div *ngIf="showData && !isLoading && !error" class="purchase-order-content">
+    <!-- Summary Cards -->
+    <div class="summary-cards">
+      <div class="summary-card animate-fade-in">
+        <i class="card-icon fas fa-file-alt"></i>
+        <div class="card-content">
+          <h3>Total Orders</h3>
+          <p class="card-value">{{ getTotalOrders() }}</p>
+        </div>
+      </div>
+      <div class="summary-card animate-fade-in" style="animation-delay: 0.1s;">
+        <i class="card-icon fas fa-box"></i>
+        <div class="card-content">
+          <h3>Unique Materials</h3>
+          <p class="card-value">{{ getUniqueMaterials().length }}</p>
+        </div>
+      </div>
+      <div class="summary-card animate-fade-in" style="animation-delay: 0.2s;">
+        <i class="card-icon fas fa-users"></i>
+        <div class="card-content">
+          <h3>Unique Vendors</h3>
+          <p class="card-value">{{ getUniqueVendors() }}</p>
+        </div>
+      </div>
+      <div class="summary-card animate-fade-in" style="animation-delay: 0.3s;">
+        <i class="card-icon fas fa-exclamation-circle"></i>
+        <div class="card-content">
+          <h3>Overdue Orders</h3>
+          <p class="card-value">{{ getOverdueCount() }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data Table -->
+    <div class="data-table-container animate-fade-in" style="animation-delay: 0.4s;">
+      <div class="table-header">
+        <h2 class="table-title">
+          <i class="table-icon fas fa-clipboard-list"></i>
+          Purchase Order Details
+        </h2>
+        <div class="table-actions">
+          <span class="record-count">{{ purchaseOrders.length }} records</span>
+        </div>
+      </div>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>PO Number</th>
+              <th>Material</th>
+              <th>Description</th>
+              <th>Quantity</th>
+              <th>Unit</th>
+              <th>Delivery Date</th>
+              <th>Vendor</th>
+              <th>Currency</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let order of purchaseOrders; let i = index"
+                class="table-row animate-fade-in"
+                [style.animation-delay]="(0.5 + (i * 0.05)) + 's'">
+              <td class="po-number">{{ order.EBELN }}</td>
+              <td class="material">{{ order.MATNR }}</td>
+              <td class="description">{{ order.TXZ01 }}</td>
+              <td class="quantity">{{ formatQuantity(order.MENGE, order.MEINS) }}</td>
+              <td class="unit">{{ order.MEINS }}</td>
+              <td class="delivery-date">{{ formatDate(order.LFDAT) }}</td>
+              <td class="vendor">{{ order.LIFNR }}</td>
+              <td class="currency">{{ order.WAERS }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Material Summary -->
+    <div *ngIf="getUniqueMaterials().length > 0" class="material-summary animate-fade-in" style="animation-delay: 0.5s;">
+      <div class="summary-header">
+        <h2 class="summary-title">
+          <i class="summary-icon fas fa-chart-pie"></i>
+          Material Summary
+        </h2>
+      </div>
+      <div class="material-cards">
+        <div *ngFor="let material of getUniqueMaterials(); let i = index"
+             class="material-card animate-fade-in"
+             [style.animation-delay]="(0.6 + (i * 0.1)) + 's'">
+          <div class="material-header">
+            <h3 class="material-name">{{ material || 'Unknown Material' }}</h3>
+            <span class="material-count">{{ getMaterialCount(material) }} orders</span>
+          </div>
+          <div class="material-stats">
+            <p class="material-total">Total: {{ getMaterialTotal(material) }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- No Data State -->
+  <div *ngIf="!isLoading && !error && purchaseOrders.length === 0" class="no-data-container">
+    <div class="no-data-card">
+      <i class="no-data-icon fas fa-inbox"></i>
+      <h3 class="no-data-title">No Purchase Orders</h3>
+      <p class="no-data-message">No purchase order records found for the current criteria.</p>
+    </div>
+  </div>
+</div>
